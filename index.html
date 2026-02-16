@@ -1,649 +1,95 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Formulaire Aventurier — Campagne D&D 5e</title>
-
+  <meta charset="UTF-8">
+  <title>Recensement des Aventuriers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    :root{
-      --bg:#0f0b07;
-      --panel:#1a120c;
-      --panel2:#120c08;
-      --ink:#f2e7d3;
-      --muted:#c9b79a;
-      --gold:#d6b15b;
-      --gold2:#b98b34;
-      --danger:#ff6b6b;
-      --line:rgba(214,177,91,.35);
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --radius: 18px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
-    }
-
-    *{ box-sizing:border-box; }
     body{
       margin:0;
-      color:var(--ink);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background:
-        radial-gradient(1200px 600px at 50% -10%, rgba(214,177,91,.22), transparent 60%),
-        radial-gradient(900px 500px at 10% 20%, rgba(214,177,91,.14), transparent 60%),
-        radial-gradient(900px 500px at 90% 20%, rgba(214,177,91,.10), transparent 60%),
-        linear-gradient(180deg, #0c0805, #070503 70%);
       min-height:100vh;
-      padding:24px 14px 56px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#0c0805;
+      color:#f2e7d3;
+      font-family:system-ui;
+      padding:20px;
     }
-
-    .wrap{ max-width: 980px; margin: 0 auto; }
-
-    header{
-      text-align:center;
-      padding: 18px 14px 10px;
-    }
-
-    .sigil{
-      display:inline-grid;
-      place-items:center;
-      width:72px;
-      height:72px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 35% 35%, rgba(214,177,91,.25), transparent 55%),
-        linear-gradient(145deg, rgba(255,255,255,.06), rgba(0,0,0,.35));
-      box-shadow: 0 10px 30px rgba(0,0,0,.55);
-    }
-    .sigil svg{ opacity:.95; }
-
-    h1{
-      font-family: var(--serif);
-      letter-spacing:.5px;
-      margin: 6px 0 8px;
-      font-size: clamp(22px, 4.2vw, 38px);
-      line-height: 1.1;
-    }
-
-    .subtitle{
-      margin: 0 auto 12px;
-      max-width: 64ch;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .card{
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.04), transparent 40%),
-        linear-gradient(145deg, rgba(214,177,91,.08), transparent 55%),
-        linear-gradient(180deg, var(--panel), var(--panel2));
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow:hidden;
-    }
-
-    .banner{
-      padding: 16px 16px;
-      border-bottom: 1px solid rgba(214,177,91,.25);
-      background:
-        radial-gradient(900px 200px at 50% 0%, rgba(214,177,91,.16), transparent 60%),
-        linear-gradient(90deg, rgba(214,177,91,.10), transparent 35%, rgba(214,177,91,.08));
-    }
-    .banner b{
-      color: var(--gold);
-      font-family: var(--serif);
-    }
-
-    form{ padding: 18px 16px 20px; }
-
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 14px;
-      margin: 12px 0 6px;
-    }
-
-    .field{
-      grid-column: span 12;
-      padding: 14px 14px 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(214,177,91,.22);
-      background: rgba(0,0,0,.18);
-    }
-
-    .field legend{
-      padding: 0 6px;
-      font-family: var(--serif);
-      color: var(--gold);
-      letter-spacing:.2px;
-    }
-
-    label{
-      display:block;
-      font-size: .92rem;
-      color: var(--muted);
-      margin: 0 0 8px;
-    }
-
-    input[type="text"], input[type="number"], input[type="email"], select, textarea{
+    .box{
       width:100%;
-      border-radius: 12px;
-      padding: 11px 12px;
-      border: 1px solid rgba(214,177,91,.28);
-      background: rgba(9,6,4,.65);
-      color: var(--ink);
-      outline: none;
-      transition: border-color .15s ease, box-shadow .15s ease;
-      font-size: 1rem;
+      max-width:600px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(214,177,91,.4);
+      border-radius:16px;
+      padding:24px;
     }
-    textarea{ min-height: 120px; resize: vertical; }
-
-    input:focus, select:focus, textarea:focus{
-      border-color: rgba(214,177,91,.65);
-      box-shadow: 0 0 0 3px rgba(214,177,91,.14);
+    input, textarea, select{
+      width:100%;
+      margin-bottom:14px;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(214,177,91,.5);
+      background:#1a120c;
+      color:white;
     }
-
-    .hint{
-      font-size:.85rem;
-      color: rgba(201,183,154,.85);
-      margin-top: 6px;
-    }
-
-    .row{
-      display:flex;
-      flex-wrap: wrap;
-      gap:10px;
-      align-items:center;
-      margin-top: 6px;
-    }
-
-    .choice{
-      display:flex;
-      gap:10px;
-      flex-wrap: wrap;
-    }
-
-    .pill{
-      position: relative;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(214,177,91,.26);
-      background: rgba(0,0,0,.22);
-      cursor:pointer;
-      user-select:none;
-      transition: transform .08s ease, border-color .15s ease, background .15s ease;
-    }
-    .pill:hover{
-      border-color: rgba(214,177,91,.5);
-      transform: translateY(-1px);
-    }
-    .pill input{ accent-color: var(--gold2); }
-
-    .two{ grid-column: span 12; }
-    .four{ grid-column: span 12; }
-    .eight{ grid-column: span 12; }
-
-    @media (min-width: 860px){
-      .two{ grid-column: span 6; }
-      .four{ grid-column: span 4; }
-      .eight{ grid-column: span 8; }
-    }
-
-    .sectionTitle{
-      grid-column: span 12;
-      margin: 16px 0 0;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px dashed rgba(214,177,91,.25);
-      background: rgba(0,0,0,.14);
-      font-family: var(--serif);
-      color: var(--gold);
-    }
-
-    .hidden{ display:none !important; }
-
-    .footer{
-      display:flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items:center;
-      justify-content: space-between;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(214,177,91,.20);
-    }
-
     button{
-      border: 1px solid rgba(214,177,91,.45);
-      background: linear-gradient(180deg, rgba(214,177,91,.22), rgba(0,0,0,.22));
-      color: var(--ink);
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding:12px;
+      width:100%;
+      border:none;
+      border-radius:10px;
+      background:#d6b15b;
+      font-weight:bold;
       cursor:pointer;
-      font-weight: 650;
-      letter-spacing:.2px;
-      transition: transform .08s ease, border-color .15s ease, box-shadow .15s ease;
     }
-    button:hover{
-      border-color: rgba(214,177,91,.75);
-      box-shadow: 0 10px 24px rgba(0,0,0,.35);
-      transform: translateY(-1px);
-    }
-
-    .tiny{
-      font-family: var(--mono);
-      font-size: .82rem;
-      color: rgba(201,183,154,.85);
-    }
-
-    .note{
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-left: 3px solid rgba(214,177,91,.55);
-      background: rgba(214,177,91,.08);
-      border-radius: 12px;
-      color: rgba(242,231,211,.92);
-    }
-
-    .req{ color: var(--danger); font-weight: 700; margin-left:4px; }
   </style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header>
-      <div class="sigil" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 2l3 6 6 1-4.5 4.5 1.1 6.5L12 17l-5.6 3 1.1-6.5L3 9l6-1 3-6z"
-            stroke="rgba(214,177,91,.95)"
-            stroke-width="1.4"
-          />
-        </svg>
-      </div>
 
-      <h1>Formulaire d’Aventurier</h1>
-      <p class="subtitle">
-        Remplis ceci pour que je prépare ton personnage et que je calibre la campagne.
-        Plus tu me donnes de matière, plus je peux t’offrir des scènes sur mesure.
-      </p>
-    </header>
+<div class="box">
+  <h1>Enregistrement Officiel des Aventuriers</h1>
 
-    <div class="card">
-      <div class="banner">
-        <b>Campagne D&D 5e</b> — réponses privées, utilisées uniquement pour la préparation.
-      </div>
+  <!-- NETLIFY FORM -->
+  <form 
+    name="form-aventurier" 
+    method="POST" 
+    action="/thanks.html"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
 
-      <form
-        name="form-aventurier"
-        method="POST"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="form-aventurier" />
-        <p class="hidden">
-          <label>Ne pas remplir : <input name="bot-field" /></label>
-        </p>
+    <!-- IMPORTANT -->
+    <input type="hidden" name="form-name" value="form-aventurier">
 
-        <div class="grid">
-          <!-- INFOS JOUEUR -->
-          <fieldset class="field two">
-            <legend>Infos joueur</legend>
+    <!-- Anti spam -->
+    <p style="display:none">
+      <label>Ne pas remplir : <input name="bot-field"></label>
+    </p>
 
-            <label for="playerName">Ton pseudo (Discord) <span class="req">*</span></label>
-            <input
-              id="playerName"
-              name="playerName"
-              type="text"
-              required
-              placeholder="ex: Faku / Léo / etc."
-            />
-            <div class="hint">Je m’en sers juste pour te reconnaître quand je trie les réponses.</div>
-          </fieldset>
+    <label>Nom (Discord)</label>
+    <input type="text" name="playerName" required>
 
-          <fieldset class="field two">
-            <legend>Contact</legend>
+    <label>Style de jeu préféré</label>
+    <select name="playstyle">
+      <option>Discret</option>
+      <option>Bourrin</option>
+      <option>Magique</option>
+      <option>Social</option>
+    </select>
 
-            <label for="playerEmail">Email (optionnel)</label>
-            <input
-              id="playerEmail"
-              name="playerEmail"
-              type="email"
-              placeholder="si tu veux une copie/échanges hors Discord"
-            />
-            <div class="hint">Optionnel — Discord suffit largement.</div>
-          </fieldset>
+    <label>Souhaites-tu que le MJ crée ton personnage ?</label>
+    <select name="sheetMode">
+      <option>Oui</option>
+      <option>Non</option>
+    </select>
 
-          <!-- MODE FICHE -->
-          <fieldset class="field" id="block-sheetmode">
-            <legend>Création de fiche</legend>
+    <label>Limites / choses à éviter</label>
+    <textarea name="limits"></textarea>
 
-            <label>Tu veux faire ta fiche tout·e seul·e ? <span class="req">*</span></label>
-            <div class="choice" role="group" aria-label="Souhait création fiche">
-              <label class="pill">
-                <input type="radio" name="sheetMode" value="solo" required />
-                Oui, je fais ma fiche
-              </label>
-              <label class="pill">
-                <input type="radio" name="sheetMode" value="mix" required />
-                Mix (on la fait ensemble)
-              </label>
-              <label class="pill">
-                <input type="radio" name="sheetMode" value="dm" required />
-                Non, je veux que tu la fasses
-              </label>
-            </div>
+    <button type="submit">Valider l'inscription</button>
 
-            <div class="hint">
-              Si tu choisis “Je veux que tu la fasses”, tu ne verras ensuite que les questions utiles (style, limites, brief).
-            </div>
-          </fieldset>
+  </form>
+</div>
 
-          <!-- STYLE + LIMITES : TOUJOURS VISIBLE -->
-          <div class="sectionTitle" id="title-style">Style de jeu & préférences</div>
-
-          <fieldset class="field two" id="block-style">
-            <legend>Style de jeu</legend>
-
-            <label for="playstyle">Quel style tu préfères ? <span class="req">*</span></label>
-            <select id="playstyle" name="playstyle" required>
-              <option value="" disabled selected>Choisir…</option>
-              <option>Discret / infiltration</option>
-              <option>Bourrin / frontal</option>
-              <option>Tacticien / contrôle</option>
-              <option>Support / soin / buffs</option>
-              <option>Exploration / survie</option>
-              <option>Social / roleplay / manipulation</option>
-              <option>Un mélange</option>
-            </select>
-
-            <label for="combatRange" style="margin-top:12px;">Combat : plutôt…</label>
-            <select id="combatRange" name="combatRange">
-              <option value="" disabled selected>Choisir…</option>
-              <option>Corps à corps</option>
-              <option>Distance</option>
-              <option>Magie</option>
-              <option>Hybride</option>
-              <option>Peu d’intérêt pour le combat</option>
-            </select>
-          </fieldset>
-
-          <fieldset class="field two" id="block-content">
-            <legend>Ce que tu veux voir</legend>
-
-            <label>Contenu que tu aimerais dans la campagne (plusieurs choix)</label>
-            <div class="row">
-              <label class="pill"><input type="checkbox" name="wants" value="enquete" /> Enquête / mystère</label>
-              <label class="pill"><input type="checkbox" name="wants" value="horreur" /> Horreur / ambiance sombre</label>
-              <label class="pill"><input type="checkbox" name="wants" value="epique" /> Épique / héroïsme</label>
-              <label class="pill"><input type="checkbox" name="wants" value="humour" /> Humour / décalé</label>
-              <label class="pill"><input type="checkbox" name="wants" value="politique" /> Intrigues / politique</label>
-              <label class="pill"><input type="checkbox" name="wants" value="exploration" /> Exploration / voyages</label>
-              <label class="pill"><input type="checkbox" name="wants" value="donjons" /> Donjons / pièges</label>
-              <label class="pill"><input type="checkbox" name="wants" value="dragons" /> Dragons & légendes</label>
-            </div>
-
-            <label for="limits" style="margin-top:12px;">Limites / sujets à éviter (optionnel)</label>
-            <textarea
-              id="limits"
-              name="limits"
-              placeholder="ex: phobies, thèmes que tu ne veux pas jouer, etc."
-            ></textarea>
-            <div class="hint">Tu peux rester vague. Le but c’est d’être safe et à l’aise.</div>
-          </fieldset>
-
-          <!-- BUILD (SOLO/MIX) -->
-          <div class="sectionTitle hidden" id="title-build">Choix race / classe (si tu fais ta fiche)</div>
-
-          <fieldset id="block-build" class="field hidden">
-            <legend>Build (solo / mix)</legend>
-
-            <div class="grid" style="margin:0;">
-              <div class="two">
-                <label for="race">Race souhaitée</label>
-                <input id="race" name="race" type="text" placeholder="ex: Humain, Elfe, Halfelin…" />
-                <div class="hint">Si tu hésites, mets 2–3 options.</div>
-              </div>
-
-              <div class="two">
-                <label for="classe">Classe souhaitée</label>
-                <input id="classe" name="classe" type="text" placeholder="ex: Barde, Guerrier, Magicien…" />
-                <div class="hint">Idem, plusieurs options possibles.</div>
-              </div>
-
-              <div class="four">
-                <label for="rulesComfort">Niveau de confort règles</label>
-                <select id="rulesComfort" name="rulesComfort">
-                  <option value="" disabled selected>Choisir…</option>
-                  <option>Débutant</option>
-                  <option>Intermédiaire</option>
-                  <option>À l’aise</option>
-                </select>
-              </div>
-
-              <div class="eight">
-                <label for="buildNotes">Concept en une phrase</label>
-                <input
-                  id="buildNotes"
-                  name="buildNotes"
-                  type="text"
-                  placeholder="ex: Voleuse au grand cœur, spécialiste des serrures et des mensonges."
-                />
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- BACKSTORY (SOLO/MIX) -->
-          <div class="sectionTitle hidden" id="title-backstory">Backstory</div>
-
-          <fieldset id="block-backstory" class="field hidden">
-            <legend>Origine</legend>
-
-            <label>Tu veux écrire ta backstory ? <span class="req">*</span></label>
-            <div class="choice" role="group" aria-label="Backstory choix">
-              <label class="pill">
-                <input type="radio" name="backstoryMode" value="custom" />
-                Oui, je l’écris
-              </label>
-              <label class="pill">
-                <input type="radio" name="backstoryMode" value="random" />
-                Non, je veux une backstory aléatoire
-              </label>
-              <label class="pill">
-                <input type="radio" name="backstoryMode" value="dm" />
-                Je te laisse me surprendre
-              </label>
-            </div>
-
-            <div id="block-backstory-custom" class="hidden" style="margin-top:12px;">
-              <label for="backstoryText">Écris ta backstory (même courte)</label>
-              <textarea
-                id="backstoryText"
-                name="backstoryText"
-                placeholder="Origines, événements marquants, objectifs, relations, dettes, secrets…"
-              ></textarea>
-              <div class="hint">Idéalement : 5–15 lignes. Tu peux aussi écrire en bullet points.</div>
-            </div>
-
-            <div id="block-backstory-random" class="hidden" style="margin-top:12px;">
-              <label for="randomVibe">Ambiance souhaitée pour ta backstory</label>
-              <select id="randomVibe" name="randomVibe">
-                <option value="" disabled selected>Choisir…</option>
-                <option>Tragique</option>
-                <option>Héroïque</option>
-                <option>Comique / décalé</option>
-                <option>Sombre / mystérieuse</option>
-                <option>Classique fantasy</option>
-                <option>Surprise totale</option>
-              </select>
-
-              <label for="randomHooks" style="margin-top:12px;">Des éléments que tu aimerais y voir (optionnel)</label>
-              <input
-                id="randomHooks"
-                name="randomHooks"
-                type="text"
-                placeholder="ex: frère disparu, ordre secret, artefact, vengeance, romance, etc."
-              />
-              <div class="hint">Tu peux aussi dire ce que tu ne veux PAS.</div>
-            </div>
-
-            <div class="note">
-              Astuce : si tu veux une campagne qui “répond” à ton perso, donne-moi 1 objectif personnel et 1 peur.
-            </div>
-          </fieldset>
-
-          <!-- IDENTITE/PHYSIQUE (SOLO/MIX) -->
-          <div class="sectionTitle hidden" id="title-identity">Identité & description du personnage</div>
-
-          <fieldset class="field two hidden" id="block-identity">
-            <legend>Identité</legend>
-
-            <label for="charName">Nom du personnage (optionnel)</label>
-            <input id="charName" name="charName" type="text" placeholder="Tu peux laisser vide si tu n’as pas décidé." />
-
-            <div class="grid" style="margin:12px 0 0;">
-              <div class="four">
-                <label for="age">Âge (approx.)</label>
-                <input id="age" name="age" type="number" min="0" max="999" placeholder="ex: 24" />
-              </div>
-              <div class="four">
-                <label for="gender">Genre (optionnel)</label>
-                <input id="gender" name="gender" type="text" placeholder="ex: femme, homme, non-binaire…" />
-              </div>
-              <div class="four">
-                <label for="alignment">Alignement (optionnel)</label>
-                <input id="alignment" name="alignment" type="text" placeholder="ex: CN, LB…" />
-              </div>
-            </div>
-
-            <label for="voice" style="margin-top:12px;">Voix / manière de parler (optionnel)</label>
-            <input id="voice" name="voice" type="text" placeholder="ex: calme, sarcastique, accent…" />
-          </fieldset>
-
-          <fieldset class="field two hidden" id="block-appearance">
-            <legend>Physique</legend>
-
-            <label for="appearance">Description physique</label>
-            <textarea
-              id="appearance"
-              name="appearance"
-              placeholder="Taille, silhouette, détails marquants, habits, symbole…, vibe générale…"
-            ></textarea>
-
-            <label for="refImage" style="margin-top:12px;">Image de référence (lien) — optionnel</label>
-            <input id="refImage" name="refImage" type="text" placeholder="Lien vers une image / Pinterest / ArtStation…" />
-          </fieldset>
-
-          <!-- BRIEF MJ (DM ONLY) -->
-          <div class="sectionTitle hidden" id="title-dm">Si tu veux que JE fasse ton perso</div>
-
-          <fieldset id="block-dm" class="field hidden">
-            <legend>Brief MJ</legend>
-
-            <label for="dmBrief">Décris le type de perso que tu veux (2–6 phrases)</label>
-            <textarea
-              id="dmBrief"
-              name="dmBrief"
-              placeholder="ex: Je veux quelqu’un d’utile au groupe, plutôt magique, pas trop fragile, avec une vibe sombre et un secret."
-            ></textarea>
-
-            <label for="dontWant" style="margin-top:12px;">Ce que tu ne veux surtout pas</label>
-            <input
-              id="dontWant"
-              name="dontWant"
-              type="text"
-              placeholder="ex: pas de paladin, pas d’elfe, pas de mécanique compliquée…"
-            />
-
-            <div class="hint">Si tu laisses vide, je pars sur un concept “simple et utile”.</div>
-          </fieldset>
-
-          <!-- AUTRE (TOUJOURS VISIBLE) -->
-          <fieldset class="field" id="block-anything">
-            <legend>Dernière question</legend>
-            <label for="anything">Un truc que je dois absolument savoir ? (optionnel)</label>
-            <textarea
-              id="anything"
-              name="anything"
-              placeholder="Attentes, idées de scènes, relation avec un autre PJ, objectif secret…"
-            ></textarea>
-          </fieldset>
-        </div>
-
-        <div class="footer">
-          <div class="tiny">Netlify Forms activé — envoi côté serveur.</div>
-          <button type="submit">Sceller le serment et envoyer</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    // --- Helpers
-    function setHiddenById(id, hidden){
-      const el = document.getElementById(id);
-      if(!el) return;
-      el.classList.toggle("hidden", hidden);
-    }
-
-    function getChecked(name){
-      const el = document.querySelector(`input[name="${name}"]:checked`);
-      return el ? el.value : null;
-    }
-
-    // --- Visibility logic
-    function refresh(){
-      const sheetMode = getChecked("sheetMode");        // solo | mix | dm
-      const backstoryMode = getChecked("backstoryMode");// custom | random | dm | null
-
-      const isDM = (sheetMode === "dm");
-      const isSoloOrMix = (sheetMode === "solo" || sheetMode === "mix");
-
-      // Build
-      setHiddenById("title-build", !isSoloOrMix);
-      setHiddenById("block-build", !isSoloOrMix);
-
-      // Backstory (only for solo/mix)
-      setHiddenById("title-backstory", !isSoloOrMix);
-      setHiddenById("block-backstory", !isSoloOrMix);
-
-      // Identity/Appearance (only for solo/mix)
-      setHiddenById("title-identity", !isSoloOrMix);
-      setHiddenById("block-identity", !isSoloOrMix);
-      setHiddenById("block-appearance", !isSoloOrMix);
-
-      // DM brief (only for dm)
-      setHiddenById("title-dm", !isDM);
-      setHiddenById("block-dm", !isDM);
-
-      // Backstory sub-blocks (only when backstory visible)
-      const showCustom = isSoloOrMix && (backstoryMode === "custom");
-      const showRandom = isSoloOrMix && (backstoryMode === "random");
-
-      setHiddenById("block-backstory-custom", !showCustom);
-      setHiddenById("block-backstory-random", !showRandom);
-
-      // Optionnel : rendre backstoryMode requis seulement si solo/mix
-      const radios = document.querySelectorAll('input[name="backstoryMode"]');
-      radios.forEach(r => {
-        r.required = isSoloOrMix;
-        if(isDM) r.checked = false; // on nettoie en mode DM
-      });
-    }
-
-    document.addEventListener("change", (e) => {
-      if(!e.target) return;
-      if(e.target.name === "sheetMode" || e.target.name === "backstoryMode"){
-        refresh();
-      }
-    });
-
-    refresh();
-  </script>
 </body>
 </html>
